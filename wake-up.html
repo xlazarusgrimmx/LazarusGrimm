@@ -32,7 +32,7 @@
   "numTracks": 12,
   "image": "https://lazarusgrimm.com/images/wake-up.webp",
   "url": "https://lazarusgrimm.com/wake-up.html",
-  "description": "Wake Up releases July 4, 2026. An album about independence in the truest sense — from the systems of control, the narratives we've been handed, and the manufactured divisions that keep us fighting each other.",
+  "description": "Released July 4, 2026. An album about independence in the truest sense — from the systems of control, the narratives we've been handed, and the manufactured divisions that keep us fighting each other.",
   "track": [
     {"@type":"MusicRecording","name":"Wake Up","position":1},
     {"@type":"MusicRecording","name":"Stochastic Terrorism","position":2},
@@ -65,66 +65,6 @@
   letter-spacing: 0.02em;
   margin: 0 0 1.5rem;
   text-align: center;
-}
-/* Countdown/release line initial states set by JS inline to allow override */
-
-.alb-countdown {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  margin: 1.25rem auto 0;
-  padding: 1.5rem 2rem 1.25rem;
-  border: 1px solid rgba(133,150,170,0.18);
-  background: rgba(255,255,255,0.02);
-  max-width: 28rem;
-  width: 100%;
-}
-.alb-countdown-label {
-  font-family: 'Cinzel', 'Georgia', serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #8596aa;
-  margin-bottom: 1rem;
-}
-.alb-countdown-timer {
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-}
-.alb-countdown-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 4.5rem;
-}
-.alb-countdown-num {
-  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
-  font-size: clamp(2.6rem, 7vw, 4rem);
-  line-height: 1;
-  color: #e8e0d4;
-  letter-spacing: 0.03em;
-}
-.alb-countdown-unit-label {
-  font-family: 'Cinzel', 'Georgia', serif;
-  font-size: 0.5rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #8596aa;
-  margin-top: 0.3rem;
-}
-.alb-countdown-sep {
-  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
-  font-size: clamp(2.6rem, 7vw, 4rem);
-  line-height: 1;
-  color: rgba(133,150,170,0.35);
-  padding: 0 0.15rem;
-  margin-top: 0;
-}
-@media (max-width: 400px) {
-  .alb-countdown { padding: 1.25rem 1rem 1rem; }
-  .alb-countdown-unit { min-width: 3.5rem; }
 }
 </style>
 </head>
@@ -195,40 +135,15 @@
     <img class="alb-cover" src="images/wake-up.webp" alt="Wake Up album cover — Lazarus Grimm political conscious hip-hop album" width="200" height="200" loading="eager" data-reveal>
     <h1 class="alb-title" data-reveal>Wake Up</h1>
     <p class="alb-subtitle" data-reveal>The Album They Don&#8217;t Want You to Hear</p>
+    <p class="alb-release" data-reveal>Released July 4, 2026 &nbsp;&#183;&nbsp; Lazarus Grimm</p>
     <div class="alb-links" data-reveal>
-      <a class="disco-row-link" href="https://distrokid.com/hyperfollow/lazarusgrimm/wake-up" target="_blank" rel="noopener" aria-label="Pre-Save — Wake Up">Pre-Save</a>
+      <a class="disco-row-link" href="https://open.spotify.com/album/50uGs8U3UyDaS7G9bcBBoy" target="_blank" rel="noopener" aria-label="Spotify — Wake Up">Spotify</a>
+      <a class="disco-row-link" href="https://music.apple.com/us/album/wake-up/6768191024" target="_blank" rel="noopener" aria-label="Apple Music — Wake Up">Apple Music</a>
       <a class="disco-row-link" href="lyrics-wake-up.html" aria-label="Lyrics — Wake Up">Lyrics</a>
     </div>
-    <!-- Countdown: visible pre-release -->
-    <div class="alb-countdown" id="alb-countdown" aria-live="polite" aria-atomic="true" data-reveal>
-      <span class="alb-countdown-label">Releasing July 4, 2026</span>
-      <div class="alb-countdown-timer">
-        <div class="alb-countdown-unit">
-          <span class="alb-countdown-num" id="cd-days">--</span>
-          <span class="alb-countdown-unit-label">days</span>
-        </div>
-        <span class="alb-countdown-sep" aria-hidden="true">:</span>
-        <div class="alb-countdown-unit">
-          <span class="alb-countdown-num" id="cd-hours">--</span>
-          <span class="alb-countdown-unit-label">hours</span>
-        </div>
-        <span class="alb-countdown-sep" aria-hidden="true">:</span>
-        <div class="alb-countdown-unit">
-          <span class="alb-countdown-num" id="cd-min">--</span>
-          <span class="alb-countdown-unit-label">minutes</span>
-        </div>
-        <span class="alb-countdown-sep" aria-hidden="true">:</span>
-        <div class="alb-countdown-unit">
-          <span class="alb-countdown-num" id="cd-sec">--</span>
-          <span class="alb-countdown-unit-label">seconds</span>
-        </div>
-      </div>
-    </div>
-    <!-- Release line: visible on and after July 4 2026 -->
-    <p class="alb-release" id="alb-release" data-reveal>Released July 4, 2026 &nbsp;&#183;&nbsp; Lazarus Grimm</p>
   </header>
 
-  <!-- ── CONTENT: visible on and after July 4 2026 ── -->
+  <!-- ── CONTENT ── -->
   <div class="alb-content">
 
     <!-- About This Album -->
@@ -237,7 +152,7 @@
         <h2>About This Album</h2>
       </div>
       <div class="alb-body">
-        <p data-reveal><em>Wake Up</em> releases on July 4, 2026 &#8212; and that date is not an accident. This is an album about independence in the truest sense: independence from the systems of control that have been built around us, independence from the narratives we&#8217;ve been handed, independence from the manufactured divisions that keep us fighting each other while the people who benefit from our division count their profits. Releasing this record on Independence Day is a statement. Read it as one.</p>
+        <p data-reveal><em>Wake Up</em> was released on July 4, 2026 &#8212; and that date is not an accident. This is an album about independence in the truest sense: independence from the systems of control that have been built around us, independence from the narratives we&#8217;ve been handed, independence from the manufactured divisions that keep us fighting each other while the people who benefit from our division count their profits. Releasing this record on Independence Day was a statement. Read it as one.</p>
         <p data-reveal>This is a new chapter for Lazarus Grimm &#8212; a departure from the interior excavation of <em>ShadowWork</em> and <em>Lanterns to the Line</em> and a turn toward the exterior. Toward the world we live in. Toward the systems that shape it. Toward the lies we&#8217;ve been sold at scale. Every track on this album is a call to action &#8212; personal, political, and spiritual all at once, because those three things have never actually been separate.</p>
         <p data-reveal><em>Wake Up</em> opens with a spoken word track that functions as a manifesto: a clear-eyed, documented account of how power actually operates &#8212; campaign finance, media consolidation, algorithmic manipulation, the Epstein network, military information operations &#8212; delivered not with fury but with a flashlight and a plea. What follows is twelve tracks of some of the heaviest, most confrontational music I have ever made. This is not a conspiracy record. This is a receipts record. Every claim has a name. Every name has a source.</p>
         <p data-reveal>This album is for the person who feels something is wrong but can&#8217;t name it yet. For the person who has been told their anger is irrational when it isn&#8217;t. For the person who is tired of being divided from their neighbors by systems that profit from that division. For the person who is ready to wake up &#8212; not with torches, but with a list, witnesses, and light.</p>
@@ -313,38 +228,6 @@
 
   </div><!-- /alb-content -->
 </main>
-
-<script>
-// ── COUNTDOWN / RELEASE STATE ──
-(function() {
-  var RELEASE = new Date(2026, 6, 4); // July 4, 2026 00:00:00 local
-  var countdown = document.getElementById('alb-countdown');
-  var releaseEl = document.getElementById('alb-release');
-  // Establish hidden states via inline style so JS can override them
-  if (countdown) countdown.style.display = 'none';
-  if (releaseEl) releaseEl.style.display = 'none';
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function tick() {
-    var diff = RELEASE - Date.now();
-    if (diff <= 0) {
-      if (countdown) countdown.style.display = 'none';
-      if (releaseEl) { releaseEl.style.display = 'block'; releaseEl.classList.add('visible'); }
-      return;
-    }
-    if (countdown) countdown.style.display = 'flex';
-    var days  = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins  = Math.floor((diff % 3600000) / 60000);
-    var secs  = Math.floor((diff % 60000) / 1000);
-    document.getElementById('cd-days').textContent  = pad(days);
-    document.getElementById('cd-hours').textContent = pad(hours);
-    document.getElementById('cd-min').textContent   = pad(mins);
-    document.getElementById('cd-sec').textContent   = pad(secs);
-    setTimeout(tick, 1000);
-  }
-  tick();
-})();
-</script>
 
 <script>
 // ── PARTICLES ──
