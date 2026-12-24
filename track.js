@@ -14,6 +14,8 @@
     '0QGWnKEyh9rI3YWGlAAHKm': 'The New Design',           '6819595922': 'The New Design',
     '7MxA8B7uE4octGROQAplna': 'Woe Unto the Devourers',   '6833252462': 'Woe Unto the Devourers',
     'OLAK5uy_kJ5PDKxe0oIpPBFmTGZIPtgbUgxz-7QN8': 'Woe Unto the Devourers',
+    '4lsZm7wenm6It4HXiSXmjG': 'She Remembers',            '6798608832': 'She Remembers',
+    'MPREb_2NQ4y7RKJZ9': 'She Remembers', // YouTube Music
     'OLAK5uy_kjWfONty_TaRN7J27UVp5zUx0cDOW5HqM': 'The New Design',
     'OLAK5uy_mu41Kmzo4eryk-mSIJC-4Z8kuGW3ljjOc': 'Wake Up',
     'OLAK5uy_lPuc-1npbuxSVFPOxHNkCyJ09K4kD4lh8': 'ShadowWork',
@@ -29,7 +31,7 @@
     'the-new-design': 'The New Design',
     'woe-unto-the-devourers': 'Woe Unto the Devourers'
   };
-  var SERVICES = { 'open.spotify.com': 'Spotify', 'music.apple.com': 'Apple Music', 'www.youtube.com': 'YouTube' };
+  var SERVICES = { 'open.spotify.com': 'Spotify', 'music.apple.com': 'Apple Music', 'www.youtube.com': 'YouTube', 'music.youtube.com': 'YouTube Music' };
 
   function send(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
@@ -42,7 +44,7 @@
     var service = link && SERVICES[link.hostname];
     if (!service) return;
     var id = link.pathname.split('/').filter(Boolean).pop();
-    if (link.dataset.song) { // song buttons at the end of blog posts
+    if (link.dataset.song) { // links to one song: blog posts, Featured, Collaborations
       send('listen_click', { song: link.dataset.song, album: link.dataset.album, service: service });
       return;
     }
