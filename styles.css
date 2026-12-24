@@ -274,6 +274,17 @@ strong { color: var(--bone); font-weight: 600; }
 .feed-more p { margin-top: 12px; }
 .feed-more .buttons { margin-top: 22px; }
 
+/* Homepage: interviews and clips */
+.home-more { max-width: 1280px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 56px clamp(40px, 6vw, 80px); align-items: start; }
+.home-more > div { min-width: 0; }
+.home-more h2 { margin-bottom: 28px; font-size: clamp(42px, 4.6vw, 64px); }
+.home-press { padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.home-press li { border-top: 1px solid var(--line); }
+.home-press a { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; text-decoration: none; }
+.home-press span:first-child { font-family: var(--display); font-size: 34px; line-height: 1.05; }
+.home-press span + span { color: var(--parchment); }
+.home-more .text-link { margin-top: 20px; }
+
 /* Footer */
 .follow { max-width: 1080px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: 18px; }
 .follow-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
