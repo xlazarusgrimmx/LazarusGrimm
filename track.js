@@ -1,5 +1,6 @@
 // Google Analytics events for Lazarus Grimm. Loaded on every page, after the Google tag.
-//   listen_click: someone clicked through to an album on Apple Music, Spotify or YouTube (album, service)
+//   listen_click: someone clicked through to an album on Apple Music, Spotify or YouTube (album, service),
+//                 or to one song from a blog post (song, album, service)
 //   lyrics_open:  someone opened a song on a lyrics page (song, album), once per song per page view
 // When a new album goes on the site, add its Spotify, Apple Music and YouTube ids below.
 // Lanterns to the Line has no YouTube id because the album isn't on YouTube yet.
@@ -41,6 +42,10 @@
     var service = link && SERVICES[link.hostname];
     if (!service) return;
     var id = link.pathname.split('/').filter(Boolean).pop();
+    if (link.dataset.song) { // song buttons at the end of blog posts
+      send('listen_click', { song: link.dataset.song, album: link.dataset.album, service: service });
+      return;
+    }
     if (service === 'YouTube') {
       id = new URLSearchParams(link.search).get('list');
       if (!id) return; // the channel link in the header and footer isn't an album
