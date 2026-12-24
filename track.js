@@ -1,7 +1,8 @@
 // Google Analytics events for Lazarus Grimm. Loaded on every page, after the Google tag.
-//   listen_click: someone clicked through to an album on Spotify or Apple Music (album, service)
+//   listen_click: someone clicked through to an album on Apple Music, Spotify or YouTube (album, service)
 //   lyrics_open:  someone opened a song on a lyrics page (song, album), once per song per page view
-// When a new album goes on the site, add its Spotify and Apple Music ids below.
+// When a new album goes on the site, add its Spotify, Apple Music and YouTube ids below.
+// Lanterns to the Line has no YouTube id because the album isn't on YouTube yet.
 (function() {
   var ALBUMS = {
     '5v93ZSp6FFMuP6RFXxJsf6': 'Destroying Your Legacy',   '1822207094': 'Destroying Your Legacy',
@@ -10,7 +11,13 @@
     '4HsPcK6gN8QL9glFF3gvJt': 'Lanterns to the Line',     '1874811021': 'Lanterns to the Line',
     '50uGs8U3UyDaS7G9bcBBoy': 'Wake Up',                  '6768191024': 'Wake Up',
     '0QGWnKEyh9rI3YWGlAAHKm': 'The New Design',           '6819595922': 'The New Design',
-    '7MxA8B7uE4octGROQAplna': 'Woe Unto the Devourers',   '6833252462': 'Woe Unto the Devourers'
+    '7MxA8B7uE4octGROQAplna': 'Woe Unto the Devourers',   '6833252462': 'Woe Unto the Devourers',
+    'OLAK5uy_kJ5PDKxe0oIpPBFmTGZIPtgbUgxz-7QN8': 'Woe Unto the Devourers',
+    'OLAK5uy_kjWfONty_TaRN7J27UVp5zUx0cDOW5HqM': 'The New Design',
+    'OLAK5uy_mu41Kmzo4eryk-mSIJC-4Z8kuGW3ljjOc': 'Wake Up',
+    'OLAK5uy_lPuc-1npbuxSVFPOxHNkCyJ09K4kD4lh8': 'ShadowWork',
+    'OLAK5uy_nhsireFOrCZuTx3nKwzyYoK0AcPW-y4Pw': 'Quiet Place',
+    'OLAK5uy_nqCc-YL0Poi451IoHgUMa79y32meUOtYQ': 'Destroying Your Legacy'
   };
   var LYRICS_PAGES = {
     'destroying-your-legacy': 'Destroying Your Legacy',
@@ -21,7 +28,7 @@
     'the-new-design': 'The New Design',
     'woe-unto-the-devourers': 'Woe Unto the Devourers'
   };
-  var SERVICES = { 'open.spotify.com': 'Spotify', 'music.apple.com': 'Apple Music' };
+  var SERVICES = { 'open.spotify.com': 'Spotify', 'music.apple.com': 'Apple Music', 'www.youtube.com': 'YouTube' };
 
   function send(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
@@ -34,6 +41,10 @@
     var service = link && SERVICES[link.hostname];
     if (!service) return;
     var id = link.pathname.split('/').filter(Boolean).pop();
+    if (service === 'YouTube') {
+      id = new URLSearchParams(link.search).get('list');
+      if (!id) return; // the channel link in the header and footer isn't an album
+    }
     send('listen_click', { album: ALBUMS[id] || 'Other', service: service });
   }
   document.addEventListener('click', onLink);
