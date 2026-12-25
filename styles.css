@@ -197,6 +197,21 @@ strong { color: var(--bone); font-weight: 600; }
 .song-meanings li::before { content: counter(song); position: absolute; left: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
 .song-meanings a { padding: 10px 0; }
 .tel { display: inline-block; margin: -6px 0; padding: 6px 0; white-space: nowrap; }
+.help-list { padding: 0; list-style: none; }
+.help-list li { padding: 16px 0; border-top: 1px solid var(--blood); text-wrap: pretty; }
+.help-list li:last-child { border-bottom: 1px solid var(--blood); }
+.he-table { width: 100%; border-collapse: collapse; line-height: 1.5; }
+.he-table th { padding: 0 20px 12px 0; color: var(--smoke); font-weight: 600; font-size: 17px; text-align: left; }
+.he-table td { width: 33%; padding: 14px 20px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.he-table [lang="he"] { color: var(--accent); font-size: 25px; text-align: left; }
+.he-table [lang="he-Latn"] { font-style: italic; }
+.he-table td:last-child { padding-right: 0; color: var(--bone); }
+@media (max-width: 640px) {
+  .he-table, .he-table tbody, .he-table tr, .he-table td { display: block; width: auto; }
+  .he-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .he-table tr { padding: 18px 0; border-top: 1px solid var(--line); }
+  .he-table td { padding: 2px 0; border: 0; }
+}
 .track-notes { padding: 0; list-style: none; }
 .track-notes li { padding: 26px 0; border-top: 1px solid var(--line); }
 .track-notes li:first-child { padding-top: 0; border-top: 0; }
