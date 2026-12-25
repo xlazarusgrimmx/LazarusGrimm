@@ -33,7 +33,8 @@ main, .site-footer { overflow-x: clip; }
 @media (max-width: 899px) { .from-left { transform: translateX(-40px); } .from-right { transform: translateX(40px); } .from-up { transform: translateY(44px); } }
 
 /* Room for the slower layers to travel without showing an edge */
-.scrolls .hero > .hero-backdrop { top: -240px; height: calc(100% + 260px); }
+/* Set from the start, not by scroll.js, so the page does not jump while it loads. */
+@media (prefers-reduced-motion: no-preference) { .hero > .hero-backdrop { top: -240px; height: calc(100% + 260px); } }
 .scrolls .story .alive > img, .scrolls .story .alive > canvas { scale: 1.12; }
 
 /* Small touches */

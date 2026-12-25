@@ -71,7 +71,8 @@
 
   function setup() {
     glc = document.createElement('canvas');
-    gl = glc.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+    // No graphics chip: every frame would freeze the page, so the still pictures show instead.
+    gl = glc.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: true });
     if (!gl) return false;
     function sh(k, s) { var x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
     prog = gl.createProgram();
@@ -117,7 +118,7 @@
       it.seen = es[es.length - 1].isIntersecting;
       if (it.seen && !it.tex) {
         it.tex = 'loading';
-        var art = texture(src), path = HERE;
+        var art = texture(img.currentSrc || src), path = HERE;   // the size already on screen, not a second download
         Promise.all([art, s.plate ? texture(path + s.plate + '.webp') : art, s.noMask ? art : texture(path + (s.mask || name + '-mask') + '.webp')])
           .then(function (a) { it.tex = a; it.born = clock; }).catch(function () { it.tex = 'failed'; });
       }
