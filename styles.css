@@ -82,6 +82,28 @@ strong { color: var(--bone); font-weight: 600; }
   .brand { gap: 10px; font-size: 16px; letter-spacing: 0.06em; }
   .menu-panel { padding: 8px 16px 20px; }
 }
+/* Smaller header once the page is scrolled (nav.js adds .scrolled). The bottom margin
+   grows by what the header loses, so the page underneath never jumps. */
+.site-header { transition: margin-bottom 0.2s linear; }
+.site-header-in { transition: padding 0.2s linear; }
+.brand { transition: font-size 0.2s linear, min-height 0.2s linear; }
+.brand img { transition: width 0.2s linear, height 0.2s linear; }
+.social svg { transition: transform 0.2s linear; }
+.site-header.scrolled { margin-bottom: 24px; }
+.scrolled .site-header-in { padding-top: 6px; padding-bottom: 6px; }
+.scrolled .brand { min-height: 44px; font-size: 16px; }
+.scrolled .brand img { width: 44px; height: 44px; }
+.scrolled .social svg { transform: scale(0.86); }
+@media (max-width: 1140px) {
+  .menu-toggle { transition: height 0.2s linear; }
+  .menu-bars { transition: transform 0.2s linear; }
+  .site-header.scrolled { margin-bottom: 12px; }
+  .scrolled .site-header-in { padding-top: 4px; padding-bottom: 4px; }
+  .scrolled .brand img { width: 38px; height: 38px; }
+  .scrolled .menu-toggle { height: 44px; }
+  .scrolled .menu-bars { transform: scale(0.88); }
+  .scrolled .social svg { transform: none; }
+}
 /* No JavaScript: show the menu in the page instead */
 @media (scripting: none) and (max-width: 1140px) {
   .site-header { position: static; }

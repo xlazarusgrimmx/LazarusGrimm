@@ -1,8 +1,16 @@
-/* Opens and closes the hamburger menu on phones and tablets. */
+/* Shrinks the header on scroll, and opens and closes the hamburger menu on phones and tablets. */
 (function () {
   var header = document.querySelector('.site-header');
   var button = header && header.querySelector('.menu-toggle');
   if (!button) return;
+
+  function onScroll() {
+    var y = window.scrollY;
+    if (y > 40) header.classList.add('scrolled');
+    else if (y < 10) header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   function setOpen(open) {
     header.classList.toggle('menu-open', open);
