@@ -53,12 +53,21 @@ strong { color: var(--bone); font-weight: 600; }
 .brand img { width: 64px; height: 64px; }
 .menu-panel { display: flex; align-items: center; gap: 32px; }
 .menu { display: flex; gap: 0 clamp(12px, 2vw, 28px); font-family: var(--caps); font-weight: 500; font-size: 16px; letter-spacing: 0.05em; }
-.menu a { display: flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; }
-.menu a[aria-current] { color: var(--accent); }
+.menu a, .menu button { display: flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; }
+.menu button { gap: 9px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; color: var(--bone); font: inherit; letter-spacing: inherit; cursor: pointer; }
+.menu button svg { flex: none; transition: transform 0.2s; }
+.menu .open > button svg { transform: rotate(180deg); }
+.menu a[aria-current], .menu .current > button, .menu button:hover { color: var(--accent); }
+.menu-group { position: relative; }
+.submenu { display: none; }
+.menu-group.open > .submenu { display: block; }
+@media (min-width: 961px) {
+  .submenu { position: absolute; top: 100%; left: -20px; min-width: 172px; padding: 8px 20px; background: var(--soot); border: 1px solid var(--line); }
+}
 .social { display: flex; margin-right: -11px; }
 .menu-toggle { display: none; }
 /* Hamburger menu on phones and tablets (nav.js uses the same width) */
-@media (max-width: 1140px) {
+@media (max-width: 960px) {
   html { scroll-padding-top: 65px; }
   .site-header-in { gap: 8px; }
   .brand img { width: 48px; height: 48px; }
@@ -74,7 +83,9 @@ strong { color: var(--bone); font-weight: 600; }
   .menu-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow-y: auto; padding: 8px 24px 20px; background: var(--soot); border-bottom: 1px solid var(--line); }
   .menu-open .menu-panel { display: block; }
   .menu { flex-direction: column; font-size: 19px; }
-  .menu a { min-height: 52px; border-bottom: 1px solid var(--line); }
+  .menu a, .menu button { width: 100%; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .menu button { justify-content: space-between; padding-right: 6px; }
+  .submenu a { padding-left: 22px; }
   .social { margin: 12px 0 0 -11px; gap: 8px; }
 }
 @media (max-width: 400px) {
@@ -94,7 +105,7 @@ strong { color: var(--bone); font-weight: 600; }
 .scrolled .brand { min-height: 44px; font-size: 16px; }
 .scrolled .brand img { width: 44px; height: 44px; }
 .scrolled .social svg { transform: scale(0.86); }
-@media (max-width: 1140px) {
+@media (max-width: 960px) {
   .menu-toggle { transition: height 0.2s linear; }
   .menu-bars { transition: transform 0.2s linear; }
   .site-header.scrolled { margin-bottom: 12px; }
@@ -105,10 +116,12 @@ strong { color: var(--bone); font-weight: 600; }
   .scrolled .social svg { transform: none; }
 }
 /* No JavaScript: show the menu in the page instead */
-@media (scripting: none) and (max-width: 1140px) {
+@media (scripting: none) { .menu-group:hover > .submenu, .menu-group:focus-within > .submenu { display: block; } }
+@media (scripting: none) and (max-width: 960px) {
   .site-header { position: static; }
   .menu-toggle { display: none; }
   .menu-panel { display: block; position: static; max-height: none; }
+  .submenu { display: block; }
 }
 .social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
 
