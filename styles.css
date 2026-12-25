@@ -265,7 +265,8 @@ strong { color: var(--bone); font-weight: 600; }
 .blog-post-title { margin: 10px 0 16px; font-size: clamp(42px, 5.4vw, 68px); line-height: 0.98; }
 .blog-post-song { padding-bottom: 28px; border-bottom: 1px solid var(--line); color: var(--accent); font-size: 22px; font-style: italic; }
 .blog-post-body { padding-top: 32px; font-size: 20px; line-height: 1.7; }
-.blog-post-title + .blog-post-body { margin-top: 28px; border-top: 1px solid var(--line); }
+.blog-byline { margin: 0 0 12px; color: var(--smoke); }
+.blog-byline + .blog-post-body { margin-top: 28px; border-top: 1px solid var(--line); }
 .blog-post-body p { margin-bottom: 1.3em; }
 .blog-lyric { margin: 1.7em 0; padding-left: 24px; border-left: 2px solid var(--blood); color: var(--bone); font-size: 22px; font-style: italic; }
 .blog-section-head, .blog-post-body h2 { margin: 1.6em 0 0.6em; font-size: 34px; }
@@ -275,6 +276,7 @@ strong { color: var(--bone); font-weight: 600; }
 /* Featured and Feed */
 .page-head { max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px clamp(40px, 5vw, 64px); }
 .page-head h1 { font-size: clamp(54px, 6vw, 86px); line-height: 0.94; }
+.page-head .buttons { margin-top: 28px; }
 .page-head p { max-width: 34em; margin-top: 16px; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
 .press-lead { padding: clamp(40px, 5vw, 72px) 24px; gap: clamp(28px, 5vw, 64px); }
 .press-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
