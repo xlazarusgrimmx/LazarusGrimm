@@ -191,6 +191,12 @@ strong { color: var(--bone); font-weight: 600; }
 .column p { text-wrap: pretty; }
 .lyric-sample { display: flex; flex-direction: column; gap: 22px; color: var(--bone); font-size: 22px; line-height: 1.7; }
 .lyric-sample [lang="he"] { text-align: left; font-size: 25px; color: var(--accent); }
+.song-meanings { padding: 0; list-style: none; counter-reset: song; }
+.song-meanings li { position: relative; padding: 18px 0 18px 48px; border-top: 1px solid var(--line); counter-increment: song; text-wrap: pretty; }
+.song-meanings li:first-child { border-top: 0; padding-top: 0; }
+.song-meanings li::before { content: counter(song); position: absolute; left: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
+.song-meanings a { padding: 10px 0; }
+.tel { display: inline-block; margin: -6px 0; padding: 6px 0; white-space: nowrap; }
 .track-notes { padding: 0; list-style: none; }
 .track-notes li { padding: 26px 0; border-top: 1px solid var(--line); }
 .track-notes li:first-child { padding-top: 0; border-top: 0; }
